@@ -1,0 +1,232 @@
+---
+import Icon from "../common/Icon.astro";
+---
+
+<section id="terms" class="section terms">
+  <div id="terms-privacy-policy" class="anchor-target"></div>
+  <div class="container">
+    <h2 class="section-title">
+      <span class="text-gradient">Terms & Privacy Policy</span>
+    </h2>
+
+    <div class="terms-grid">
+      <div class="terms-card">
+        <h3>
+          <Icon name="document" size={24} />
+          Terms of Service
+        </h3>
+        <div class="terms-content">
+          <p>
+            Oto
+            Home(以下、「グループ」)のサービスのすべての利用者(以下、「ユーザー」)は、以下の要項を遵守する必要があります。
+          </p>
+          <ul>
+            <li>
+              負荷をかける、バグや脆弱性を悪用するなどの不適切な利用をしてはいけません。
+            </li>
+            <li>
+              バグや脆弱性を見つけた際には、<a
+                href="https://discord.gg/upSpdDgDha"
+                target="_blank"
+                rel="noopener noreferrer">Discord Server</a
+              >もしくは<a
+                href="https://github.com/oto-home"
+                target="_blank"
+                rel="noopener noreferrer">GitHub</a
+              >で報告することが求められます。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="terms-card">
+        <h3>
+          <Icon name="lock" size={24} />
+          Privacy Policy
+        </h3>
+        <div class="terms-content">
+          <p>Oto Home(以下、「グループ」)は、以下の要項を遵守します。</p>
+          <ul>
+            <li>
+              グループが作成したすべてのDiscord BOTは、<a
+                href="https://support-dev.discord.com/hc/ja/articles/8562894815383-Discord%E9%96%8B%E7%99%BA%E8%80%85%E5%90%91%E3%81%91%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+                target="_blank"
+                rel="noopener noreferrer">Discord開発者向けサービス利用規約</a
+              >及び<a
+                href="https://support-dev.discord.com/hc/ja/articles/8563934450327-Discord%E9%96%8B%E7%99%BA%E8%80%85%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC"
+                target="_blank"
+                rel="noopener noreferrer">Discord開発者ポリシー</a
+              >に則った運用・開発を行います。必要のない場合での情報収集、Discord及びその他の関係サイトの規約に反する情報収集は行いません。
+            </li>
+            <li>
+              グループが作成したすべてのChrome拡張機能は、<a
+                href="https://policies.google.com/terms?hl=ja"
+                target="_blank"
+                rel="noopener noreferrer">Google 利用規約 – ポリシーと規約</a
+              >及び<a
+                href="https://developer.chrome.com/docs/webstore/program-policies"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Chrome ウェブストアのデベロッパー プログラム ポリシー</a
+              >に則った運用・開発を行います。必要のない場合での情報収集、Google及びその他の関係サイトの規約に反する情報収集は行いません。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="terms-footer">
+      <p>最終更新: 2026/02/02</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .terms {
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+  }
+
+  .anchor-target {
+    position: absolute;
+    top: -80px;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .terms-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    transition: all var(--transition-base);
+  }
+
+  .terms-card:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  .terms-card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+  }
+
+  .terms-content {
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+  }
+
+  .terms-content p {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.7;
+  }
+
+  .terms-content ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .terms-content li {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    padding: var(--spacing-xs) 0;
+    padding-left: var(--spacing-md);
+    position: relative;
+  }
+
+  .terms-content li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  .terms-content a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .terms-content a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .terms-footer {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .terms-footer p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .terms-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .terms-card {
+      padding: var(--spacing-md);
+    }
+
+    .terms-card h3 {
+      font-size: 1.125rem;
+    }
+
+    .terms-content {
+      padding: var(--spacing-sm);
+    }
+
+    .terms-content p {
+      font-size: 0.85rem;
+    }
+
+    .terms-content li {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .terms-card h3 {
+      font-size: 1rem;
+    }
+
+    .terms-content p,
+    .terms-content li {
+      font-size: 0.75rem;
+    }
+  }
+</style>

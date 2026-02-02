@@ -1,0 +1,289 @@
+---
+import Icon from "../common/Icon.astro";
+
+interface Website {
+  label: string;
+  url: string;
+}
+
+interface Developer {
+  name: string;
+  avatar: string;
+  languages: string[];
+  comment: string;
+  websites?: Website[];
+}
+
+const developers: Developer[] = [
+  {
+    name: "音猫｡",
+    avatar: "/img/developers/otoneko.png",
+    languages: ["JavaScript", "TypeScript", "CoffeeScript", "Web"],
+    comment: "Full-stack dev / Funny OSS dev",
+    websites: [
+      { label: "Portfolio", url: "https://montblank.fun" },
+      { label: "GitHub", url: "https://github.com/otoneko1102" },
+    ],
+  },
+  {
+    name: "くあ",
+    avatar: "/img/developers/qua.png",
+    languages: ["Python", "Web"],
+    comment: "Hi I'm QUA.",
+    websites: [{ label: "GitHub", url: "https://github.com/qua121" }],
+  },
+  {
+    name: "ROBOT",
+    avatar: "/img/developers/robot.png",
+    languages: ["JavaScript", "TypeScript", "Rust", "Web"],
+    comment: "I love web. I hate web.",
+    websites: [
+      { label: "Portfolio", url: "https://wktk.moe" },
+      { label: "GitHub", url: "https://github.com/ro80t" },
+    ],
+  },
+];
+---
+
+<section id="developers" class="section developers">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="text-gradient">Developers</span>
+    </h2>
+
+    <p class="section-subtitle">Oto Home所属の開発者</p>
+
+    <div class="developers-grid">
+      {
+        developers.map((dev) => (
+          <div class="developer-card">
+            <div class="developer-header">
+              <div class="developer-avatar">
+                <img src={dev.avatar} alt={dev.name} />
+              </div>
+              <div class="developer-info">
+                <h3>{dev.name}</h3>
+                <div class="developer-languages">
+                  {dev.languages.map((lang) => (
+                    <span class="language-tag">{lang}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="developer-body">
+              <p class="developer-comment">{dev.comment}</p>
+
+              {dev.websites && dev.websites.length > 0 && (
+                <div class="developer-websites">
+                  {dev.websites.map((site) => (
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="developer-link"
+                    >
+                      <Icon name="external-link" size={16} />
+                      <span>{site.label}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .developers {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+  }
+
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .developers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .developer-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    transition: all var(--transition-base);
+    display: grid;
+    grid-template-rows: minmax(120px, auto) 1fr;
+  }
+
+  .developer-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+    box-shadow:
+      var(--shadow-lg),
+      0 0 30px rgba(139, 92, 246, 0.1);
+  }
+
+  .developer-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    min-height: 120px;
+  }
+
+  .developer-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .developer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .developer-info {
+    flex: 1;
+  }
+
+  .developer-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+  }
+
+  .developer-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+
+  .language-tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+  }
+
+  .developer-body {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .developer-comment {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .developer-websites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-top: auto;
+  }
+
+  .developer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: 0.9rem;
+    transition: all var(--transition-base);
+  }
+
+  .developer-link:hover {
+    background: var(--gradient-accent);
+    border-color: transparent;
+  }
+
+  @media (max-width: 768px) {
+    .developers-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .developer-card {
+      padding: var(--spacing-md);
+    }
+
+    .developer-header {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .developer-avatar {
+      width: 70px;
+      height: 70px;
+    }
+
+    .developer-info h3 {
+      font-size: 1.25rem;
+    }
+
+    .developer-languages {
+      justify-content: center;
+    }
+
+    .developer-websites {
+      justify-content: center;
+    }
+
+    .developer-link {
+      font-size: 0.8rem;
+      padding: var(--spacing-xs) var(--spacing-sm);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .developer-avatar {
+      width: 60px;
+      height: 60px;
+    }
+
+    .language-tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+    }
+  }
+</style>

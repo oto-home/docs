@@ -1,0 +1,205 @@
+---
+import Icon from "../common/Icon.astro";
+
+interface Service {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const services: Service[] = [
+  {
+    title: "Discord Bot作成",
+    description:
+      "カスタムDiscord Botの開発・運用。コミュニティ管理、エンターテインメント、ユーティリティなど様々なニーズに対応します。",
+    icon: "discord",
+  },
+  {
+    title: "Webページ作成",
+    description:
+      "モダンで美しいWebサイトの制作。レスポンシブデザイン、高速なパフォーマンス、SEO対策を重視した開発を行います。",
+    icon: "globe",
+  },
+  {
+    title: "Web API作成",
+    description:
+      "RESTful APIやGraphQL APIの設計・開発。スケーラブルで安全なバックエンドシステムを構築します。",
+    icon: "code",
+  },
+  {
+    title: "モバイルアプリ作成",
+    description:
+      "iOS・Android対応のモバイルアプリケーション開発を学習中です。より良いサービスを提供できるよう技術習得に取り組んでいます。",
+    icon: "smartphone",
+  },
+  {
+    title: "CLI ツール作成",
+    description:
+      "コマンドラインツールの開発。効率的な作業を支援する便利なCLIアプリケーションを制作します。",
+    icon: "terminal",
+  },
+  {
+    title: "モジュール・ライブラリ作成",
+    description:
+      "再利用可能なモジュールやライブラリの開発。npm、PyPIなどへの公開も対応可能です。",
+    icon: "package",
+  },
+];
+---
+
+<section id="services" class="section services">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="text-gradient">Services</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Oto Homeでは、以下のようなサービスを提供しています。
+    </p>
+
+    <div class="services-grid">
+      {
+        services.map((service) => (
+          <div class="service-card">
+            <div class="service-icon" data-icon={service.icon}>
+              {service.icon === "discord" ? (
+                <svg width="40" height="40">
+                  <use href="/icons/brands.svg#discord" />
+                </svg>
+              ) : (
+                <Icon name={service.icon} size={40} />
+              )}
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="services-note">
+      <p>
+        その他の内容につきましても可能な場合がありますので、お気軽にお問い合わせください。
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding: var(--spacing-2xl) 0;
+    background: var(--color-bg-secondary);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+  }
+
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .service-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .service-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .service-card:hover::before {
+    opacity: 1;
+  }
+
+  .service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+    transition: all var(--transition-base);
+  }
+
+  .service-card:hover .service-icon {
+    background: var(--gradient-accent);
+    color: white;
+  }
+
+  .service-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+  }
+
+  .service-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+
+  .services-note {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .services-note p {
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import Icon from "../common/Icon.astro";
+---
+
+<section id="about" class="section about">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="text-gradient">About</span>
+    </h2>
+
+    <div class="about-content">
+      <div class="about-card">
+        <div class="about-icon">
+          <Icon name="layers" size={48} />
+        </div>
+        <h3>Mission</h3>
+        <p>
+          Oto Homeでは、<strong class="highlight"
+            >「すべての人に便利さを」</strong
+          >をスローガンに開発を行っています。
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <Icon name="smile" size={48} />
+        </div>
+        <h3>Values</h3>
+        <p>
+          使いやすさと信頼性を大切にし、ユーザーにとって最高の体験を提供することを目指しています。
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">
+          <Icon name="trending-up" size={48} />
+        </div>
+        <h3>Growth</h3>
+        <p>
+          常に新しい技術を学び、より良いサービスを提供できるよう日々成長を続けています。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .about-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    transition: all var(--transition-base);
+  }
+
+  .about-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+    box-shadow:
+      var(--shadow-lg),
+      0 0 30px rgba(139, 92, 246, 0.1);
+  }
+
+  .about-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+    color: white;
+  }
+
+  .about-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+  }
+
+  .about-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+
+  .highlight {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .about-content {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

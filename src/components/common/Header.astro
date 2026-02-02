@@ -1,0 +1,253 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+const navItems: NavItem[] = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Developers", href: "#developers" },
+  { label: "Contact", href: "#contact" },
+  { label: "Terms", href: "#terms-privacy-policy" },
+];
+---
+
+<header class="header">
+  <div class="header-container">
+    <a href="/" class="logo">
+      <img src="/img/logo.png" alt="Oto Home" />
+      <span>Oto Home</span>
+    </a>
+
+    <nav class="nav-desktop">
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="nav-link">
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">
+      <span class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-mobile" id="mobileMenu">
+  <div class="nav-mobile-content">
+    {
+      navItems.map((item) => (
+        <a href={item.href} class="nav-link-mobile">
+          {item.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--spacing-sm) var(--container-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 1.25rem;
+    transition: opacity var(--transition-fast);
+  }
+
+  .logo:hover {
+    opacity: 0.8;
+    color: var(--color-text-primary);
+  }
+
+  .logo img {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-desktop {
+    display: flex;
+    gap: var(--spacing-lg);
+  }
+
+  .nav-link {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-accent);
+    transition: width var(--transition-base);
+  }
+
+  .nav-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: none;
+    padding: var(--spacing-xs);
+    z-index: 101;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 24px;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: 2px;
+    transition: all var(--transition-base);
+  }
+
+  .menu-toggle.active .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .menu-toggle.active .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  .nav-mobile {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--color-bg-secondary);
+    border-left: 1px solid var(--color-border);
+    z-index: 99;
+    transition: right var(--transition-base);
+  }
+
+  .nav-mobile.active {
+    right: 0;
+  }
+
+  .nav-mobile-content {
+    display: flex;
+    flex-direction: column;
+    padding: 100px var(--spacing-lg) var(--spacing-lg);
+  }
+
+  .nav-link-mobile {
+    color: var(--color-text-secondary);
+    font-size: 1.125rem;
+    font-weight: 500;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+  }
+
+  .nav-link-mobile:hover {
+    color: var(--color-text-primary);
+    padding-left: var(--spacing-sm);
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 98;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+  }
+
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (max-width: 768px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const navOverlay = document.getElementById("navOverlay");
+  const mobileLinks = document.querySelectorAll(".nav-link-mobile");
+
+  function toggleMenu() {
+    menuToggle?.classList.toggle("active");
+    mobileMenu?.classList.toggle("active");
+    navOverlay?.classList.toggle("active");
+    document.body.style.overflow = mobileMenu?.classList.contains("active")
+      ? "hidden"
+      : "";
+  }
+
+  function closeMenu() {
+    menuToggle?.classList.remove("active");
+    mobileMenu?.classList.remove("active");
+    navOverlay?.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  menuToggle?.addEventListener("click", toggleMenu);
+  navOverlay?.addEventListener("click", closeMenu);
+  mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+</script>
